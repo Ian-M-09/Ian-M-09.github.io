@@ -209,9 +209,9 @@ const proyectos = [
         repo: "https://github.com/Ian-M-09/sistema-turnos-clases"
     },
     {
-        nombre: "Krakethon",
+        nombre: "RankedPass",
         estado: "En desarrollo",
-        descripcion: "Plataforma para buscar jugadores de League of Legends en América Latina, creada para Krakethon 2026. Usa estadísticas de la API de Riot y genera informes con inteligencia artificial.",
+        descripcion: "Plataforma de scouting para esports, ganadora del KRAKETHON 2026. Ofrece perfiles con estadísticas verificadas, informes de scouting con IA y compatibilidad entre jugadores y equipos.",
         aplicacion: "Los equipos aficionados y semiprofesionales pueden evaluar qué jugadores encajan en su plantel. Los jugadores pueden mostrar su rendimiento con datos de sus partidas.",
         stack: ["React", "Next.js", "Tailwind CSS", "Supabase", "Gemini API", "Riot API", "Vercel"],
         demo: "https://krakenthon2026.vercel.app/",
@@ -239,38 +239,4 @@ proyectos.forEach(function (p) {
             </div>
         </div>
     `;
-});
-
-// ============================================
-// FONDO INTERACTIVO: partículas conectadas
-// Reacciona al mouse: al pasar cerca, las líneas 
-// se atraen/repelen según la config
-// ============================================
-window.tsParticles?.load("fondo-particulas", {
-    fpsLimit: 60,
-    particles: {
-        number: { value: 50 }, // cantidad de puntos — 50 es liviano, no satura
-        color: { value: "#00ffcc" }, // color de los puntos
-        links: {
-            enable: true,
-            color: "#ff00ff", // color de las líneas que conectan puntos cercanos
-            distance: 150,     // distancia máxima para que dos puntos se conecten
-            opacity: 0.3
-        },
-        move: {
-            enable: true,
-            speed: 1 // velocidad de movimiento — lento
-        },
-        size: { value: 2 },
-        opacity: { value: 0.5 }
-    },
-    interactivity: {
-        events: {
-            onHover: { enable: true, mode: "grab" } // al pasar el mouse, "atrapa" los puntos cercanos
-        },
-        modes: {
-            grab: { distance: 140, links: { opacity: 0.6 } }
-        }
-    },
-    background: { color: "transparent" } // usa el fondo que ya tengo en el CSS
 });

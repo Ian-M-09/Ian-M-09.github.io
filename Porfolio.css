@@ -92,6 +92,7 @@ align-items: center; /* Centra los elementos de arriba a abajo (verticalmente) *
 
 /* Contenedor flexible para mostrar cursos/logos */
 .Cursos{
+flex-wrap: wrap;
 display: flex; /* Activa el modelo de diseño flexbox */
 justify-content: center; /* Centra los elementos horizontalmente */
 align-items: center; /* Centra los elementos verticalmente */
@@ -384,19 +385,18 @@ top: 0;
 left: 0;
 width: 100%;
 z-index: 999; /*fuerza que el menu aparezca por encima del resto del contenido*/
-background-color: var(--color-bg);
+background-color: transparent;
 justify-content: center; /* ahora sí centra los botones horizontalmente */
 flex-wrap: wrap;         /* si no entran en una línea, pasan a la siguiente */
 gap: 10px;               /* espacio entre cada botón */
 margin: 0;
 padding: 12px 0;
-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 /* Cada link del menú, estilizado como un botón */
 .menu-item {
 padding: 10px 20px; /* espacio interno arriba/abajo e izquierda/derecha */
-background-color: transparent; /* fondo transparente por defecto */
+background-color: var(--color-bg-alt);
 color: var(--color-secundario); /* color cian, igual que el resto de los acentos secundarios de la página */
 border: 1px solid var(--color-secundario); /* borde del mismo color, para que se note el "botón" aunque el fondo sea transparente */
 border-radius: var(--radio-borde); /* esquinas redondeadas */
