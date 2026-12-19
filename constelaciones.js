@@ -136,7 +136,7 @@ function animarConstelaciones(fondo) {
     const ctx = capa.getContext("2d");
     const temaClaro = window.matchMedia("(prefers-color-scheme: light)");
     const activas = new Map();
-    const duracion = 3200;
+    const duracion = 2000;
     const pausa = new Map();
 
     function finalizar(patron) {

@@ -51,19 +51,20 @@ function efectoEscribir(elemento, intervalo) {
     resto.style.visibility = "hidden";
     const visible = document.createTextNode("");
     elemento.replaceChildren(visible, resto);
-    let indice = 0;
-    function escribir() {
-        indice++;
+    const inicio = performance.now();
+    function escribir(ahora) {
+        const indice = 1 + Math.floor(Math.max(0, ahora - inicio) / intervalo);
         visible.data = texto.slice(0, indice);
         resto.textContent = texto.slice(indice);
-        if (indice < texto.length) setTimeout(escribir, intervalo);
+        if (indice < texto.length) requestAnimationFrame(escribir);
         else resto.remove();
     }
-    escribir();
+    escribir(inicio);
 }
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    efectoEscribir(document.getElementById("titulo-principal"), 100);
-    efectoEscribir(document.getElementById("parrafo"), 12);
+    efectoEscribir(document.getElementById("titulo-principal"), 50);
+    const parrafo = document.getElementById("parrafo");
+    efectoEscribir(parrafo, 1000 / parrafo.textContent.trim().length);
 }
 
 
