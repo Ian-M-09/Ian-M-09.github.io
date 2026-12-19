@@ -1,6 +1,5 @@
 // 1. Inicialización de la librería EmailJS
-emailjs.init("hZAoI7xClx4xxxTPc");//emailjs libreria. init inicia la conexion con el servidor
-//lo que esta en el parentecis es al contraseña publica
+window.emailjs?.init("hZAoI7xClx4xxxTPc");
 // 2. Selección de elementos del DOM
 const formulario = document.getElementById("form-contacto");// declara una variable de lectura
 const botonEnviar = document.getElementById("btn-enviar");// declara una variable de lectura
@@ -13,6 +12,11 @@ formulario.addEventListener("submit", function(evento) {
     // 4. Detener la recarga por defecto
     evento.preventDefault();
     //cancela la recarga de la pagina y procesa el envio del formulario
+
+    if (!window.emailjs) {
+        alert("No se pudo cargar el servicio de correo. Recargá la página e intentá de nuevo.");
+        return;
+    }
 
     // 5. Estado de carga en el botón
     botonEnviar.innerText = "Enviando...";//.innerText modifica el texto que hay en el boton una vez enviado el correo
@@ -40,40 +44,27 @@ formulario.addEventListener("submit", function(evento) {
         });
 });
 
-// 1. "Atrapamos" el título usando su ID y lo guardamos en una variable
-const elementoTitulo = document.getElementById('titulo-principal');
-const elementoParrafo=document.getElementById('parrafo')
-// 2. Guardamos el texto que queremos escribir en otra variable
-const textoOriginal = "Ian Alejandro Miño";
-const textoParrafo="Hola, Mi nombre es Ian, soy estudiante de Informatica. Me gusta el mundo de la tecnología en todas sus formas, desde el armado y mantenimiento de hardware hasta el desarrollo web. Actualmente me enfoco en aprender a crear sistemas funcionales y escribir código que resuelva problemas reales.";
-
-// 3. Vaciamos el título en la pantalla para que arranque en blanco
-elementoTitulo.innerHTML = "";
-elementoParrafo.innerHTML="";
-
-// 4. Creamos un contador para saber por qué letra vamos
-let contador = 0;
-let contadorP=0;
-// 5. Creamos la función que va a escribir letra por letra
-function efectoEscribir() {
-    // Si el contador es menor a la cantidad de letras del texto...
-    if (contador < textoOriginal.length) {
-        // ...agregamos la letra que toca a la pantalla
-        elementoTitulo.innerHTML += textoOriginal.charAt(contador);
-        // ...y le sumamos 1 al contador para la próxima vuelta
-        contador++;
-        
-        // Volvemos a llamar a la función después de 100 milisegundos
-        setTimeout(efectoEscribir, 100);// funcion recursiva
+// Reservamos el espacio del texto para evitar saltos durante la animación.
+function efectoEscribir(elemento, intervalo) {
+    const texto = elemento.textContent.trim();
+    const resto = document.createElement("span");
+    resto.style.visibility = "hidden";
+    const visible = document.createTextNode("");
+    elemento.replaceChildren(visible, resto);
+    let indice = 0;
+    function escribir() {
+        indice++;
+        visible.data = texto.slice(0, indice);
+        resto.textContent = texto.slice(indice);
+        if (indice < texto.length) setTimeout(escribir, intervalo);
+        else resto.remove();
     }
-    if(contadorP <textoParrafo.length){
-        elementoParrafo.innerHTML +=textoParrafo.charAt(contadorP);
-        contadorP++;
-        setTimeout(efectoEscribir,100);
-    }
+    escribir();
 }
-// 6. Damos la orden de que arranque el efecto
-efectoEscribir();
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    efectoEscribir(document.getElementById("titulo-principal"), 100);
+    efectoEscribir(document.getElementById("parrafo"), 12);
+}
 
 
 // ============================================
@@ -155,7 +146,6 @@ document.addEventListener("keydown", function (evento) {
 });
 // ============================================
 // "TABLA" DE HERRAMIENTAS
-// nivel: 1 a 5 (se usa para la barra de progreso)
 // icono: clase de Devicon (librería de íconos de 
 // tecnologías, gratuita, cargada por CDN)
 // categoria: "base" (con experiencia práctica) o 
@@ -164,7 +154,7 @@ document.addEventListener("keydown", function (evento) {
 const herramientas = [
     // --- Base ---
     { nombre: "C / C++",   icono: "devicon-cplusplus-plain",  etiqueta:"intermedio/avanzado", categoria: "base", descripcion: "Gestión manual de memoria, estructuras de datos, algoritmos." },
-    { nombre: "JavaScript", icono: "devicon-javascript-plain", etiqueta:"intermedio/avanzado", categoria: "base", descripcion: "Manipulación del DOM, manejo de eventos y programación orientada a la lógica del navegador." },
+    { nombre: "JavaScript", icono: "devicon-javascript-plain", etiqueta:"intermedio/avanzado", categoria: "base", descripcion: "Manipulación del DOM, manejo de eventos y lógica de aplicaciones web." },
     { nombre: "Python",    icono: "devicon-python-plain",     etiqueta:"intermedio/avanzado", categoria: "base", descripcion: "Scripting, automatización, estructuras de datos nativas." },
     { nombre: "HTML",      icono: "devicon-html5-plain",      etiqueta: "avanzado", categoria: "base", descripcion: "Estructura semántica, accesibilidad, formularios." },
     { nombre: "CSS",       icono: "devicon-css3-plain",       etiqueta: "avanzado", categoria: "base", descripcion: "Flexbox, Grid, responsive design, transiciones." },
@@ -176,15 +166,13 @@ const herramientas = [
     // --- Aprendiendo ahora (proyecto de gestión de clases) ---
     { nombre: "React",     icono: "devicon-react-original",   etiqueta: "intermedio", categoria: "aprendiendo", descripcion: "Componentes, useState, props." },
     { nombre: "Next.js",   icono: "devicon-nextjs-plain",     etiqueta: "intermedio", categoria: "aprendiendo", descripcion: "App Router, rutas, estructura y build." },
-    { nombre: "Tailwind CSS", icono: "devicon-tailwindcss-plain", etiqueta: "intermedio", categoria: "aprendiendo", descripcion: "Clases utilitarias directo en el JSX." },
+    { nombre: "Tailwind CSS", icono: "devicon-tailwindcss-plain", etiqueta: "intermedio", categoria: "aprendiendo", descripcion: "Clases utilitarias en JSX." },
     { nombre: "Node.js",   icono: "devicon-nodejs-plain",     etiqueta: "intermedio", categoria: "aprendiendo", descripcion: "Entorno de ejecución para correr el proyecto." },
     { nombre: "npm",       icono: "devicon-npm-original-wordmark", etiqueta: "intermedio", categoria: "aprendiendo", descripcion: "Gestor de paquetes, scripts de desarrollo." },
     { nombre: "ESLint",    icono: "devicon-eslint-original",  etiqueta: "básico", categoria: "aprendiendo", descripcion: "Linter para errores y buenas prácticas." },
     { nombre: "Supabase",  icono: "devicon-supabase-plain",   etiqueta: "básico", categoria: "aprendiendo", descripcion: "Base de datos PostgreSQL y backend as a service." }
 ];
 
-// Dibuja una lista de herramientas dentro de un contenedor, con la barra
-// arrancando en 0% (para poder animarla después) y en el color que le pasemos
 function dibujarTarjetas(lista, contenedor, colorBadge) {
     lista.forEach(function (h) {
         contenedor.innerHTML += `
@@ -205,13 +193,7 @@ const herramientasAprendiendo = herramientas.filter(h => h.categoria === "aprend
 dibujarTarjetas(herramientasBase, document.getElementById("grid-base"), "var(--color-secundario)");
 dibujarTarjetas(herramientasAprendiendo, document.getElementById("grid-aprendiendo"), "var(--color-accion)");
 
-// Después de crear todas las barras (en 0%), les asignamos su ancho real
-// con un pequeño delay — así el navegador "ve" el cambio y lo anima
-setTimeout(function () {
-    document.querySelectorAll(".barra-nivel-relleno").forEach(function (barra) {
-        barra.style.width = barra.dataset.nivel + "%";
-    });
-}, 100);
+
 
 // ===================
 // "TABLA" DE PROYECTOS
@@ -220,18 +202,18 @@ const proyectos = [
     {
         nombre: "Sistema de Gestión de Turnos",
         estado: "Terminado",
-        descripcion: "App web de reservas en producción para M&amp;R Academia. Los alumnos eligen día y horario, pagan por transferencia y suben el comprobante; cada profesor confirma los turnos desde su panel.",
-        aplicacion: "Ideal para cualquier negocio que gestione turnos o citas con pago previo: peluquerías, talleres, consultorios, clases particulares, etc.",
-        stack: ["React", "Next.js", "Tailwind", "Supabase", "Gemini API", "Netlify"],
+        descripcion: "En M&amp;R Academia, los alumnos eligen el día y la hora de su clase, pagan por transferencia y suben el comprobante. Cada profesor confirma los turnos desde su panel.",
+        aplicacion: "El sistema también se puede adaptar a consultorios, peluquerías y talleres que cobran por adelantado.",
+        stack: ["React", "Next.js", "Tailwind CSS", "Supabase", "Gemini API", "Netlify"],
         demo: "https://m-r-academia.netlify.app/",
         repo: "https://github.com/Ian-M-09/sistema-turnos-clases"
     },
     {
         nombre: "Krakethon",
         estado: "En desarrollo",
-        descripcion: "Plataforma de scouting de League of Legends para LATAM, creada para la KRANKETHON 2026. Ofrece perfiles con estadísticas verificadas por la API de Riot, informes de scouting con IA y compatibilidad entre jugadores y equipos.",
-        aplicacion: "Ideal para equipos amateur y semiprofesionales que buscan jugadores, y para jugadores que quieren mostrar un perfil confiable.",
-        stack: ["React", "Next.js", "Tailwind", "Supabase", "Gemini API", "Riot API", "Vercel"],
+        descripcion: "Plataforma para buscar jugadores de League of Legends en América Latina, creada para Krakethon 2026. Usa estadísticas de la API de Riot y genera informes con inteligencia artificial.",
+        aplicacion: "Los equipos aficionados y semiprofesionales pueden evaluar qué jugadores encajan en su plantel. Los jugadores pueden mostrar su rendimiento con datos de sus partidas.",
+        stack: ["React", "Next.js", "Tailwind CSS", "Supabase", "Gemini API", "Riot API", "Vercel"],
         demo: "https://krakenthon2026.vercel.app/",
         repo: "https://github.com/Ian-M-09/Krakenthon_2026"
     }
@@ -264,7 +246,7 @@ proyectos.forEach(function (p) {
 // Reacciona al mouse: al pasar cerca, las líneas 
 // se atraen/repelen según la config
 // ============================================
-tsParticles.load("fondo-particulas", {
+window.tsParticles?.load("fondo-particulas", {
     fpsLimit: 60,
     particles: {
         number: { value: 50 }, // cantidad de puntos — 50 es liviano, no satura
