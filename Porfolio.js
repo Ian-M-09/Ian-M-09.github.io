@@ -77,11 +77,11 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 // "TABLA" DE CERTIFICADOS
 // ============================================
 const certificados = [
-    { titulo: "Certificado 1", archivo: "assets/certificados/curso-01.jpg" },
-    { titulo: "Certificado 2", archivo: "assets/certificados/curso-02.jpg" },
-    {titulo: "Certificado 3", archivo: "assets/certificados/curso-03.jpg"},
-    {titulo: "Certificado 4", archivo: "assets/certificados/curso-04.jpg"},
-    {titulo: "Certificado 5", archivo: "assets/certificados/curso-05.jpg"},
+    { titulo: "Certificado de Desarrollo con IA: de 0 a Producción", archivo: "assets/certificados/curso-01.jpg" },
+    { titulo: "Certificado de Iniciación al desarrollo con IA — El Nuevo Programador", archivo: "assets/certificados/curso-04.jpg" },
+    { titulo: "Certificado de Hacking ético: de 0 a Hackear Aplicaciones", archivo: "assets/certificados/curso-05.jpg" },
+    { titulo: "Certificado de Ciberseguridad y hacking ético: detección de vulnerabilidades y defensa digital", archivo: "assets/certificados/curso-02.jpg" },
+    { titulo: "Certificado de Iniciación a la IA — El Nuevo ChatGPT", archivo: "assets/certificados/curso-03.jpg" },
     // Nuevo curso: agregar un objeto más acá
 ];
 
