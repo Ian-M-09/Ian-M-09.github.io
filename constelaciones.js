@@ -150,6 +150,10 @@ function animarConstelaciones(fondo) {
     }
     let siguiente = 0;
     let turno = 0;
+    const contenido = document.querySelector("main");
+    const obstaculos = document.querySelectorAll(
+        ".menu-item, .tarjeta-proyecto, .tarjeta-herramienta, .Cursos img, .texto-imagen img, .formulario-contacto"
+    );
 
     function dibujar(tiempo) {
         if (fondo.destroyed) {
@@ -170,9 +174,7 @@ function animarConstelaciones(fondo) {
             if (!activas.has(patron) && tiempo >= (pausa.get(patron) ?? 0)) {
                 const ocupadas = new Set([...activas.values()].flatMap(figura => figura.grupo));
                 // Evitar que las figuras nacientes queden ocultas detrás de contenido opaco.
-                const zonas = Array.from(document.querySelectorAll(
-                    ".menu-item, .tarjeta-proyecto, .tarjeta-herramienta, .Cursos img, .texto-imagen img, .formulario-contacto"
-                ), elemento => elemento.getBoundingClientRect()).filter(r => r.bottom > 0 && r.top < innerHeight);
+                const zonas = Array.from(obstaculos, elemento => elemento.getBoundingClientRect()).filter(r => r.bottom > 0 && r.top < innerHeight);
                 const libres = fondo.particles.filter(p => {
                     if (p.destroyed || ocupadas.has(p)) return false;
                     const pos = p.getPosition();
@@ -181,7 +183,7 @@ function animarConstelaciones(fondo) {
                     return x >= 0 && y >= 0 && x < innerWidth && y < innerHeight &&
                         !zonas.some(r => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom);
                 });
-                const grupo = buscarFigura(libres, patron, escala, document.querySelector("main").getBoundingClientRect());
+                const grupo = buscarFigura(libres, patron, escala, contenido.getBoundingClientRect());
                 if (grupo) {
                     // Reducir la velocidad sin cambiar la dirección ni fijar posiciones.
                     const velocidades = grupo.map(p => ({ x: p.velocity.x, y: p.velocity.y }));
@@ -193,6 +195,11 @@ function animarConstelaciones(fondo) {
                     pausa.set(patron, tiempo + duracion + 1200);
                 }
             }
+        }
+        // Una capa vacía no necesita volver a borrarse.
+        if (activas.size === 0) {
+            requestAnimationFrame(dibujar);
+            return;
         }
         ctx.clearRect(0, 0, capa.width, capa.height);
         ctx.lineWidth = 2.4 * escala;

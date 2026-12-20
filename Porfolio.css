@@ -72,13 +72,13 @@ padding: 20px 10px; /* Espacio interno: 20px arriba-abajo, 10px izquierda-derech
 width: 90%; /* El ancho es el 90% del elemento padre. el elemento padre es el html*/
 max-width: 800px; /* El ancho máximo no puede exceder 800px */
 margin: 0 auto; /* Centra el elemento horizontalmente (0 arriba-abajo, auto izquierda-derecha) */
-padding-top: 60px;
+padding-top: 4px;
 }
 
 /* Estilos para el título principal */
 .titulo{
 text-align: center; /* Alinea el texto al centro */
-text-decoration: underline; /* Añade una línea debajo del texto */
+
 color: var(--color-primario); /* Color magenta/fucsia */
 margin-bottom: 20px; /* Espacio debajo del título */
 font-family: var(--titulos);
@@ -122,8 +122,8 @@ max-width: 55ch; /* limita el ancho de línea — mejora mucho la lectura */
 .Cursos img{
 width: 100%; /* El ancho es el 100% de su contenedor */
 max-width: 320px; /* Pero no puede ser más ancho que 320px */
-height: 220px; /* La altura se fija para que las imagenes midan lo mismo, sin importar su proporcion original*/
-object-fit: cover;/*recorta la imagen sin que se deforme */
+aspect-ratio: 16 / 11;
+object-fit: contain;
 border-radius: var(--radio-borde); /* Redondea las esquinas */
 border: 1px solid var(--color-primario); /* Borde de 1 píxel sólido de color magenta */
 }
@@ -131,7 +131,7 @@ border: 1px solid var(--color-primario); /* Borde de 1 píxel sólido de color m
 /* Estilos para los encabezados de secciones (clase h) */
 .h{
 text-align: center; /* Alinea el texto al centro */
-text-decoration: underline; /* Subraya el texto */
+
 color: var(--color-primario); /* Color magenta */
 margin: var(--espacio-md) 0 var(--espacio-sm) 0; /* Espacios: 20px arriba, 0 derecha, 10px abajo, 0 izquierda */
 }
@@ -139,8 +139,9 @@ margin: var(--espacio-md) 0 var(--espacio-sm) 0; /* Espacios: 20px arriba, 0 der
 /* Estilos para líneas horizontales/separadores (clase r) */
 .r{
 border: none; /* Quita cualquier borde */
-height: 2px; /* Altura de 2 píxeles */
-background-color: var(--color-secundario); /* Color de fondo cian/turquesa */
+height: 1px;
+background: linear-gradient(to right, transparent, var(--color-secundario), transparent);
+opacity: .25;
 margin: var(--espacio-lg) 0; /* Espacios de 25px arriba y abajo */
 }
 
@@ -167,6 +168,9 @@ gap: 20px; /* Espacio de 20px entre los elementos */
 
 /* Estilos específicos para imágenes dentro de texto-imagen */
 .texto-imagen img{
+border: 2px solid var(--color-secundario);
+box-shadow: 0 0 16px color-mix(in srgb, var(--color-secundario) 22%, transparent);
+flex-shrink: 0;
 width: 150px; /* Ancho de 150 píxeles */
 height: 150px; /* Alto de 150 píxeles */
 border-radius: 50%; /* Hace la imagen circular (50% = círculo perfecto) */
@@ -238,18 +242,6 @@ margin-bottom: var(--espacio-xs);
     text-align: center;
     box-sizing: border-box;
 }
-/* Estilos para los botones que enlazan a GitHub */
-.boton-github {
-display: inline-block; /* Se muestra como un bloque en línea (permite padding/ancho) */
-padding: 10px 20px; /* Espacio interno: 10px arriba-abajo, 20px izquierda-derecha */
-background-color: var(--color-accion); /* Color de fondo amarillo brillante */
-color: var(--color-texto-boton); /* Color del texto */
-text-decoration: none; /* Quita la línea subrayada del enlace */
-border-radius: var(--radio-borde); /* Redondea las esquinas 6 píxeles */
-font-weight: bold; /* Pone el texto en negrita */
-transition: background-color var(--transicion)  ; /* Anima el cambio de color en 0.2 segundos */
-}
-
 /* Contenedor flexible para organizar los botones */
 .bot{
 display: flex; /* Activa flexbox */
@@ -259,11 +251,47 @@ gap: var(--espacio-md); /* Espacio de 15px entre los botones */
 flex-wrap: wrap; /* Permite que los botones se envuelvan si no caben */
 }
 
-/* Estilos cuando el cursor está sobre el botón (efecto hover) */
-.boton-github:hover {
-background-color: var(--color-secundario); /* Cambia el color de fondo a cian cuando pasa el mouse */
-color: var(--color-texto-boton); /* Mantiene el color del texto */
-font-family: var(--titulos);
+#redes {
+    margin-block: 2rem;
+    text-align: center;
+}
+
+.descarga,
+.perfiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.descarga a,
+.boton-github,
+.perfiles a {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .65rem .85rem;
+    color: var(--color-texto);
+    font: 600 1rem var(--fuente-principal);
+    text-decoration: none;
+    border: 1px solid var(--color-secundario);
+    border-radius: .6rem;
+    transition: background-color .2s, color .2s;
+}
+
+.boton-github i,
+.perfiles i {
+    font-size: 1.4rem;
+}
+
+.descarga a:is(:hover, :focus-visible),
+.boton-github:hover,
+.boton-github:focus-visible,
+.perfiles a:hover,
+.perfiles a:focus-visible {
+    background-color: var(--color-secundario);
+    color: var(--color-texto-boton);
 }
 
 .seccion-contacto{
@@ -295,8 +323,7 @@ border-radius: var(--radio-borde);/*redondea las esquinas*/
 color: var(--color-texto);/*cambia el color*/
 font-family: inherit;/*hace que los campos hereden la fuente personalizada que agregue*/
 font-size: 1.1rem;/*cambia el tamaño de las letras*/
-font-family: var(--cuerpo);
-font-family: var(--titulos);
+resize: vertical;
 }
 
 .boton-enviar{
@@ -314,48 +341,73 @@ transition: background-color var(--transicion), transform var(--transicion);/*an
 .boton-enviar:hover{
 background-color: var(--color-secundario);/*color del fondo al pasar el cursor*/
 transform: translateY(-2px);/*se mueve 2px hacia arriba cuando pasa el cursos por arriba*/
-font-family: var(--titulos);
+
 }
 
 /* Lightbox: fondo oscuro que cubre toda la pantalla */
 .lightbox {
-display: none; /* hace que no se vea hasta que se interacute con el */
-position: fixed; /* se queda fijo aunque hagas scroll */
-top: 0;
-left: 0;
-width: 100%;/*hace que ocupe toda la pantalla*/
-height: 100%;/*hace que ocupe toda la pantalla*/
-background-color: rgba(0, 0, 0, 0.9); /* fondo negro semi-transparente */
-z-index: 1000; /* por encima de todo lo demás */
-justify-content: center; /* centra la imagen horizontalmente (con flex) */
-align-items: center; /* centra la imagen verticalmente (con flex) */
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: none;
+    padding: 52px 2vw 10px;
+    background: rgba(0,0,0,.92);
+    color: white;
 }
-
-/* Cuando tiene la clase "activo", se muestra usando flexbox para centrar */
-.lightbox.activo {/*cuando js le agrega la clase activo pasa esto*/
-display: flex;
+.lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
-
-/* La imagen dentro del lightbox */
-.lightbox img {/*selecciona la imagen dentro del .lightbox*/
-max-width: 90%; /* nunca más ancha que el 90% de la pantalla */
-max-height: 85vh; /* nunca más alta que el 85% del alto visible */
-border-radius: var(--radio-borde);/*redondea las esquinas*/
-box-shadow: 0 0 30px rgba(255, 0, 255, 0.4); /* brillo sutil magenta, en los bordes */
+body:has(.lightbox[open]) { overflow: hidden; }
+.vista {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    display: flex;
 }
-
-/* Botón de cerrar (la "X") */
-.lightbox-cerrar {
-position: absolute;/*el boton se situa de tal forma que la imagen no lo tape*/
-top: 20px;
-right: 30px;
-background: none;/*background: none; border: none;: quitan el fondo y borde por defecto que traen los <button> del navegador, para que se vea solo el símbolo "×".*/
-border: none;
-color: #ffffff;
-font-size: 2.5rem;
-cursor: pointer;/*cambia el cursor*/
-line-height: 1;/*ajusta la X para que quede cetrada */
-transition: color 0.2s ease;
+.vista img {
+    margin: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: var(--radio-borde);
+}
+.lightbox:has(.visor-controles:not([hidden])) img { cursor: zoom-in; }
+.lightbox .vista.ampliada img {
+    flex: none;
+    width: max(160%, 1200px);
+    max-width: none;
+    max-height: none;
+    cursor: zoom-out;
+}
+.visor-controles:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+}
+.lightbox button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 .6rem;
+    background: var(--color-bg-alt);
+    color: var(--color-secundario);
+    border: 1px solid currentColor;
+    border-radius: var(--radio-borde);
+    cursor: pointer;
+    font-size: 1rem;
+}
+.lightbox .lightbox-cerrar {
+    position: absolute;
+    top: 4px;
+    right: 2vw;
+    font-size: 2rem;
+    border: none;
+    background: transparent;
+    color: white;
 }
 
 .lightbox-cerrar:hover {
@@ -395,7 +447,7 @@ padding: 12px 0;
 
 /* Cada link del menú, estilizado como un botón */
 .menu-item {
-padding: 10px 20px; /* espacio interno arriba/abajo e izquierda/derecha */
+padding: 10px 12px; /* espacio interno arriba/abajo e izquierda/derecha */
 background-color: var(--color-bg-alt);
 color: var(--color-secundario); /* color cian, igual que el resto de los acentos secundarios de la página */
 border: 1px solid var(--color-secundario); /* borde del mismo color, para que se note el "botón" aunque el fondo sea transparente */
@@ -406,10 +458,12 @@ transition: background-color var(--transicion), color var(--transicion); /* anim
 }
 
 /* Efecto al pasar el mouse por encima de un link del menú */
+.menu-item[aria-current],
+.menu-item:focus-visible,
 .menu-item:hover {
 background-color: var(--color-secundario); /* se rellena con el color cian */
 color: var(--color-texto-boton); /* el texto pasa a oscuro para mantener contraste */
-font-family: var(--titulos);
+
 }
 
 /* Por defecto (o si el usuario prefiere oscuro), usamos las variables ya definidas arriba */
@@ -427,18 +481,42 @@ font-family: var(--titulos);
 --color-primario: #c400c4;
 --color-secundario: #009e88;
 }
+.tarjeta-proyecto .enlaces-proyecto a { color: #00685a; }
 }
 
 .grid-proyectos {
 display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 400px));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     justify-content: center;
     gap: var(--espacio-md);
     width: 100%; /* para que el justify-content tenga espacio de sobra donde centrar */
     margin: var(--espacio-md) 0;
 }
 
+
+.experiencia-docente {
+    padding: var(--espacio-md);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-secundario);
+    border-radius: var(--radio-borde);
+}
+.experiencia-docente h3 {
+    color: var(--color-primario);
+}
+.experiencia-docente p {
+    color: var(--color-texto-suave);
+    margin-block: var(--espacio-sm);
+}
+.experiencia-docente .boton-github {
+    max-width: 100%;
+    font-size: .9rem;
+}
+
 .tarjeta-proyecto {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+min-width: 0;
 background-color: var(--color-bg-alt);
 border: 1px solid var(--color-secundario);
 border-radius: var(--radio-borde);
@@ -524,6 +602,7 @@ color: var(--color-texto-boton);
 }
 
 .enlaces-proyecto {
+margin-top: auto;
 display: flex;
 flex-wrap: wrap;
 gap: var(--espacio-sm);
@@ -563,7 +642,7 @@ html { scroll-padding-top: 84px; }
     html { scroll-padding-top: 60px; }
     .menu-rapido {
         flex-wrap: nowrap;
-        gap: clamp(4px, 2vw, 10px);
+        gap: clamp(2px, 1vw, 8px);
         padding: 4px 0;
     }
     .menu-item {
@@ -584,4 +663,256 @@ html { scroll-padding-top: 84px; }
         stroke-linecap: round;
         stroke-linejoin: round;
     }
+}
+
+h2.h, h2.titulo {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 60%;
+    height: 3px;
+    margin: .4rem auto .9rem;
+    border-radius: 2px;
+    background: var(--color-secundario);
+}
+
+.icono {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.boton-enviar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    font-size: 1rem;
+}
+
+.boton-enviar:disabled { opacity: .7; cursor: wait; }
+
+#volver {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 998;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    background: var(--color-bg-alt);
+    color: var(--color-secundario);
+}
+
+#volver:not([hidden]) { display: grid; place-items: center; }
+
+:is(.menu-item, .boton-enviar, .boton-github, .descarga a, .perfiles a, #volver, .tarjeta-proyecto) {
+    transition: background-color .2s, color .2s, transform .2s, box-shadow .2s;
+}
+
+:is(.menu-item, .boton-enviar, .boton-github, .descarga a, .perfiles a, #volver, .tarjeta-proyecto):is(:hover, :focus-visible) {
+    box-shadow: 0 0 16px color-mix(in srgb, var(--color-secundario) 22%, transparent);
+}
+
+footer {
+    margin: 2rem auto 0;
+    padding: 1.5rem 3rem;
+    max-width: 800px;
+    border-top: 1px solid color-mix(in srgb, var(--color-secundario) 30%, transparent);
+    text-align: center;
+    font-size: .875rem;
+    color: var(--color-texto-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .boton-enviar:hover, .tarjeta-proyecto:hover { transform: none; }
+}
+
+#progreso {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 1000;
+    background: linear-gradient(90deg, var(--color-primario), var(--color-secundario));
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+#estado-envio:not(:empty) {
+    padding: .75rem 1rem;
+    border-left: 3px solid var(--color-secundario);
+    background: var(--color-bg-alt);
+    border-radius: var(--radio-borde);
+}
+
+#estado-envio[data-estado="error"] { border-color: var(--color-primario); }
+
+.contenido-proyecto {
+    position: relative;
+    width: 100%;
+    flex: 1;
+}
+
+.galeria:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: .4rem;
+}
+
+.galeria img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+    border-radius: var(--radio-borde);
+    background: var(--color-bg);
+}
+
+.controles:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-size: .875rem;
+}
+
+.tarjeta-proyecto button {
+    font: inherit;
+    font-size: .9rem;
+    color: var(--color-secundario);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: var(--radio-borde);
+    min-height: 44px;
+    min-width: 44px;
+    cursor: pointer;
+}
+
+.tarjeta-proyecto button:is(:hover, :focus-visible) {
+    color: var(--color-texto-boton);
+    background: var(--color-secundario);
+}
+
+.ver-capturas {
+    margin: .75rem 0;
+    width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .aparecer { animation: entrada-tarjeta .4s ease-out; }
+    .galeria:not([hidden]) { animation: entrada-tarjeta .2s ease-out; }
+    @keyframes entrada-tarjeta {
+        from { opacity: 0; translate: 0 8px; }
+        to { opacity: 1; translate: 0 0; }
+    }
+}
+
+.tarjeta-proyecto button.ampliar-captura {
+    position: relative;
+    display: block;
+    padding: 0;
+    min-height: 0;
+    border: none;
+    cursor: zoom-in;
+    background: var(--color-bg);
+}
+.ampliar-captura img { display: block; }
+.ampliar-captura::after {
+    content: "⤢ Ampliar";
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    background: #16111ae6;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: .8rem;
+}
+
+.idiomas {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+    gap: .25rem;
+}
+.idiomas button {
+    min-width: 44px;
+    min-height: 40px;
+    background: var(--color-bg-alt);
+    color: var(--color-texto);
+    border: 1px solid transparent;
+    border-radius: var(--radio-borde);
+    font: 600 .875rem var(--fuente-principal);
+    cursor: pointer;
+}
+.idiomas button[aria-pressed="true"], .idiomas button:hover {
+    border-color: var(--color-secundario);
+    color: var(--color-secundario);
+}
+.disponibilidad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: .95rem;
+}
+.disponibilidad::before {
+    content: "";
+    flex: 0 0 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #32d988;
+    box-shadow: 0 0 9px #32d98880;
+}
+.premio {
+    display: flex;
+    gap: .65rem;
+    align-items: center;
+    margin-bottom: .85rem;
+    color: var(--color-texto);
+    font-size: .9rem;
+}
+.premio svg { flex: none; color: var(--color-secundario); }
+.premio small { display: block; color: var(--color-texto-suave); }
+.ampliar-captura, .vista:not(.ampliada) img { touch-action: pan-y pinch-zoom; }
+html[lang="en"] .ampliar-captura::after { content: "⤢ Enlarge"; }
+
+@media (max-width: 700px) {
+    /* El menú fijo ya ofrece Inicio. La flecha queda al pie sin cubrir enlaces. */
+    #volver {
+        position: static;
+        margin: 0 auto;
+    }
+    #volver[hidden] { display: grid; place-items: center; }
+    #titulo-principal {
+        font-size: clamp(2rem, 8.5vw, 3rem);
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+    h2.h, h2.titulo {
+        font-size: clamp(1.45rem, 7vw, 2rem);
+        line-height: 1.3;
+        text-wrap: balance;
+    }
+    #parrafo { font-size: 1.075rem; }
+    .disponibilidad { font-size: .875rem; }
+    .grid-proyectos { margin-top: 0; }
+    .experiencia-docente .boton-github { justify-content: center; text-align: center; }
 }

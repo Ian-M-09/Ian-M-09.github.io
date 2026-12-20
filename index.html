@@ -13,7 +13,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Título que aparece en la pestaña del navegador -->
-    <title>Ian Miño - Portfolio</title>
+    <title>Ian Miño | Portfolio de desarrollo web</title>
+    <meta name="description" content="Soy Ian Miño, estudiante de Ingeniería en Informática. Conocé M&amp;R Academia, mi sistema de turnos, y RankedPass, ganador de Krakenthon 2026.">
+    <link rel="canonical" href="https://ian-m-09.github.io/">
+
+    <!-- Vista previa al compartir el portfolio -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:url" content="https://ian-m-09.github.io/">
+    <meta property="og:title" content="Ian Miño | Portfolio de desarrollo web">
+    <meta property="og:description" content="Soy Ian Miño, estudiante de Ingeniería en Informática. Conocé M&amp;R Academia, mi sistema de turnos, y RankedPass, ganador de Krakenthon 2026.">
+    <meta property="og:image" content="https://ian-m-09.github.io/assets/og-preview.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1023">
+    <meta property="og:image:height" content="534">
+    <meta property="og:image:alt" content="Ian Miño, desarrollador full stack y estudiante de Ingeniería en Informática, junto a los íconos de HTML, CSS, JavaScript, Git y Python.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ian Miño | Portfolio de desarrollo web">
+    <meta name="twitter:description" content="Soy Ian Miño, estudiante de Ingeniería en Informática. Conocé M&amp;R Academia, mi sistema de turnos, y RankedPass, ganador de Krakenthon 2026.">
+    <meta name="twitter:image" content="https://ian-m-09.github.io/assets/og-preview.jpg">
+    <meta name="twitter:image:alt" content="Ian Miño, desarrollador full stack y estudiante de Ingeniería en Informática, junto a los íconos de HTML, CSS, JavaScript, Git y Python.">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://ian-m-09.github.io/",
+        "inLanguage": "es-AR",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Ian Alejandro Miño",
+            "alternateName": "Ian Miño",
+            "url": "https://ian-m-09.github.io/",
+            "image": "https://ian-m-09.github.io/assets/perfil/ian.jpg",
+            "sameAs": [
+                "https://www.linkedin.com/in/ian-alejandro-mi%C3%B1o-603558393",
+                "https://github.com/Ian-M-09"
+            ]
+        }
+    }
+    </script>
     
     <!-- Preconexión a Google Fonts para cargar fuentes más rápido -->
     
@@ -22,7 +61,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bitcount+Prop+Single:wght@100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Vincula el archivo CSS externo para los estilos de la página -->
-    <link rel="stylesheet" href="Porfolio.css?v=3">
+    <link rel="stylesheet" href="Porfolio.css?v=13">
 
     <!-- ============================================
     FAVICON
@@ -44,38 +83,20 @@
     <link rel="manifest" href="assets/favicon/site.webmanifest">
     <!--libreria de donde vienen los íconos de las herramientas -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-        <!-- ============================================
-        META TAGS BÁSICOS (SEO)
-        ============================================ -->
-    <meta name="description" content="Portfolio de Ian Miño, estudiante de Ingeniería en Informática. Proyectos, herramientas y experiencia en desarrollo web con HTML, CSS, JavaScript, C/C++ y Python.">
-
-    <!-- ============================================
-        OPEN GRAPH (WhatsApp, LinkedIn, Discord, Facebook)
-        ============================================ -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Ian Miño - Portfolio">
-    <meta property="og:description" content="Estudiante de Ingeniería en Informática. Proyectos, herramientas y roadmap técnico en desarrollo web.">
-    <meta property="og:image" content="https://ian-m-09.github.io/assets/og-preview.jpg">
-    <meta property="og:image:width" content="1023">
-    <meta property="og:image:height" content="534">
-    <meta property="og:url" content="https://ian-m-09.github.io/">
-
-    <!-- ============================================
-        TWITTER CARD
-        ============================================ -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ian Miño | Portfolio de Desarrollo Web">
-    <meta name="twitter:description" content="Estudiante de Ingeniería en Informática. Proyectos, herramientas y roadmap técnico.">
-    <meta name="twitter:image" content="https://ian-m-09.github.io/assets/og-preview.jpg">
 </head>
 <!-- Inicio de la sección visible de la página -->
 <body>
+    <div id="progreso" aria-hidden="true"></div>
     <div id="fondo-particulas"></div>
     <!-- Contenedor principal que envuelve todo el contenido (mejor que div para semántica) -->
     <main class="contenedor" id="inicio">
         
         <!-- Sección de título con clase para estilos CSS -->
         <!-- El div es como una caja donde guardo cosas, la clase class es reutilizable a diferencia del id-->
+        <div class="idiomas" role="group" aria-label="Idioma">
+            <button type="button" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+            <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
         <div class="titulo">
             <!-- Encabezado de nivel 1 (más importante). Clase "h" para aplicar estilos CSS -->
             <h1 class="h" id="titulo-principal">Ian Alejandro Miño</h1>
@@ -84,11 +105,11 @@
         <!-- Sección de presentación: imagen y descripción personal -->
         <div class="texto-imagen">
             
-            <!-- Imagen del perfil desde URL externa
+            <!-- Imagen del perfil local
                 src: fuente/ruta de la imagen
                 alt: texto alternativo que se muestra si la imagen no carga -->
             <img 
-                src="https://i.ibb.co/C38ybPDW/imagen-ian-png.jpg"
+                src="assets/perfil/ian.jpg"
                 alt="mi rostro">
             
             <!-- Párrafo con descripción personal -->
@@ -97,6 +118,7 @@
             </p>
         </div>
 
+        <p class="disponibilidad">Disponible para proyectos y oportunidades laborales</p>
         <!-- Línea horizontal divisoria con clase para estilos -->
         <hr class="r">
         <!-- Menú de accesos rápidos: enlaces internos que saltan a distintas secciones de la misma página -->
@@ -122,6 +144,10 @@
                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3 6l9 7 9-7"/></svg>
                 <span>Contacto</span>
             </a>
+            <a href="#redes" class="menu-item" aria-label="Mis redes" title="Mis redes">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M7.7 10.65 16.3 6.35M7.7 13.35 16.3 17.65"/></svg>
+                <span>Mis redes</span>
+            </a>
         </nav>
         <hr class="r">
             <!-- Sección de proyectos -->
@@ -139,8 +165,26 @@
                         <span class="tag-servicio">Integraciones con bases de datos</span>
                     </div>
                 </div>
-                <a href="https://github.com/Ian-M-09" class="boton-github" target="_blank" rel="noopener noreferrer">Ver todo en GitHub</a>
+                <a href="https://github.com/Ian-M-09" class="boton-github" target="_blank" rel="noopener noreferrer"><i class="devicon-github-original" aria-hidden="true"></i> Ver todo en GitHub</a>
             </div>
+        <hr class="r">
+        <section id="experiencia" aria-labelledby="titulo-experiencia">
+            <h2 class="h" id="titulo-experiencia">Experiencia</h2>
+            <article class="experiencia-docente">
+                <span class="badge-estado badge-terminado">Actualmente</span>
+                <h3>Profesor particular de programación</h3>
+                <p>Doy clases particulares de Python a estudiantes de la Universidad Católica de Salta (UCASAL). Trabajamos la lógica de programación y resolvemos ejercicios paso a paso.</p>
+                <p>Desarrollé el sistema de turnos de M&amp;R Academia para organizar mis clases y gestionar las reservas.</p>
+                <div class="tags-stack">
+                    <span class="tag">Python</span>
+                    <span class="tag">Git</span>
+                    <span class="tag">GitHub</span>
+                    <span class="tag">Docencia</span>
+                </div>
+                <a class="boton-github" href="https://github.com/Ian-M-09/ClasesParticulares-python" target="_blank" rel="noopener noreferrer"><i class="devicon-github-original" aria-hidden="true"></i> Ver ejercicios en GitHub</a>
+            </article>
+        </section>
+        <hr class="r">
         <!-- Sección de lenguajes de programación -->
         <div class="lenguajes" id="herramientas">
             <h2 class="h">
@@ -207,33 +251,58 @@
                 <textarea id="campo-mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje..." required></textarea>
                 <!--textarea capo de entrada para textos largos, permite saltos de linea con enter a diferencia del input-->
                 <!--rows="4" altura visual inicial del cuadro media en cantidades de lineas de texto(renglones)-->
-                <button type="submit" id="btn-enviar" class="boton-enviar">Enviar Mensaje</button>
+                <button type="submit" id="btn-enviar" class="boton-enviar">
+                    <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 21 3l-7 18-3-8-8-3Zm8 3L21 3"/></svg>
+                    <span>Enviar mensaje</span>
+                </button>
                 <!--button boton interactivo. type="submit" le indica al navegador que al hacer clic se debe disparar el envio ("submit") del formuario-->
 
+                <p id="estado-envio" role="status"></p>
             </form>
         </div>
+        <hr class="r">
+        <section id="redes" aria-labelledby="titulo-redes">
+            <h2 class="h" id="titulo-redes">Mis redes</h2>
+            <div class="perfiles">
+                <a href="https://www.linkedin.com/in/ian-alejandro-mi%C3%B1o-603558393" target="_blank" rel="noopener noreferrer"><i class="devicon-linkedin-plain" aria-hidden="true"></i> LinkedIn</a>
+                <a href="https://github.com/Ian-M-09" target="_blank" rel="noopener noreferrer"><i class="devicon-github-original" aria-hidden="true"></i> GitHub</a>
+            </div>
+        </section>
         <!-- NOTAS SOBRE ATRIBUTOS:
             - target="_blank": abre el enlace en otra pestaña sin perder la página actual
             - rel="noopener": evita que la página destino acceda a la página de origen (seguridad)
             - rel="noreferrer": no envía información del referrer a la página destino (privacidad)
         -->
-            <!-- Modal/Lightbox para ver los certificados en grande -->
-        <div id="lightbox" class="lightbox"><!--creo un fondo donde se va a ver la imagen-->
-            <button id="lightbox-cerrar" class="lightbox-cerrar" aria-label="Cerrar">&times;</button><!--creo un boton para poder interactuar con la imagen &times dibuja una X-->
-            <!--id="lightbox-cerrar": para que JS lo pueda seleccionar y escuchar el clic.
-            class="lightbox-cerrar": para darle estilos en el CSS (posición, tamaño, color).
-            aria-label="Cerrar": texto que leen los lectores de pantalla (para personas con discapacidad visual), ya que el botón no tiene texto visible, solo el símbolo "×"-->
-            <img id="lightbox-img" src="" alt="Certificado ampliado">
-            <!--<img>: la imagen que se va a mostrar en grande dentro del modal.
-            id="lightbox-img": para que JS pueda cambiar su src dinámicamente (le va a "copiar" la imagen que el usuario clickeó).
-            src="": arranca vacía a propósito. No quiero que cargue ninguna imagen hasta que el usuario haga clic en un certificado.
-            alt="Certificado ampliado": texto alternativo por defecto; JS lo va a sobrescribir con el alt de la imagen original cuando se abra.-->
+        <dialog id="lightbox" class="lightbox" aria-label="Imagen ampliada">
+            <button id="lightbox-cerrar" class="lightbox-cerrar" aria-label="Cerrar">×</button>
+            <div class="vista"><img id="lightbox-img" alt=""></div>
+            <div class="visor-controles" hidden>
+                <button type="button" aria-label="Captura anterior">←</button>
+                <span aria-live="polite"></span>
+                <button type="button" aria-label="Captura siguiente">→</button>
+                <button type="button" id="zoom">Ampliar</button>
+            </div>
+        </dialog>
+        <hr class="r">
+        <div class="descarga">
+            <a href="assets/CV-Ian-Mino.pdf" download>
+                <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+                Descargar CV
+            </a>
         </div>
     </main>
+    <footer>
+        <p>© <span id="anio">2026</span> Ian Alejandro Miño</p>
+        <p>Diseñado y desarrollado por mí. Todos los derechos reservados</p>
+    </footer>
+    <a href="#inicio" id="volver" aria-label="Volver al inicio" hidden>
+        <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </a>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
-    <script src="Porfolio.js?v=5"></script>
-    <script src="constelaciones.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    <script src="idiomas.js?v=4"></script>
+    <script src="Porfolio.js?v=15"></script>
+    <script defer src="constelaciones.js?v=2"></script>
     <!--enlace a mi archivo js-->
 </body>
 
