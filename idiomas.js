@@ -127,9 +127,12 @@ const traducciones = new Map(Object.entries({
     "Idioma": "Language",
     "Experiencia": "Experience",
     "Actualmente": "Current",
+    "Desarrollador web independiente": "Independent web developer",
+    "Desarrollo sitios y aplicaciones web con React y Next.js. Diseño las pantallas, conecto los formularios con la base de datos y publico los proyectos en Netlify.": "I build websites and web apps with React and Next.js. I design interfaces, connect forms to the database and deploy projects on Netlify.",
+    "Para M&R Academia armé un sistema donde los alumnos pueden elegir un horario y subir el comprobante de pago. También desarrollé un panel para que cada profesor gestione su disponibilidad y confirme las reservas.": "For M&R Academia, I built a booking system where students can choose a time and upload proof of payment. I also built a dashboard where teachers manage their availability and confirm bookings.",
+    "Ver mis proyectos": "View my projects",
     "Profesor particular de programación": "Private programming tutor",
     "Doy clases particulares de Python a estudiantes de la Universidad Católica de Salta (UCASAL). Trabajamos la lógica de programación y resolvemos ejercicios paso a paso.": "I tutor students from Universidad Católica de Salta (UCASAL) in Python. We work on programming logic and solve exercises step by step.",
-    "Desarrollé el sistema de turnos de M&R Academia para organizar mis clases y gestionar las reservas.": "I built M&R Academia’s booking system to schedule my classes and manage reservations.",
     "Docencia": "Teaching",
     "Ver ejercicios en GitHub": "View exercises on GitHub",
     "Hackatón en Salta, Argentina": "Hackathon in Salta, Argentina"

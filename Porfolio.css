@@ -119,13 +119,41 @@ color: var(--color-texto-suave); /* le baja protagonismo frente al título */
 max-width: 55ch; /* limita el ancho de línea — mejora mucho la lectura */
 }
 /* Estilos para las imágenes dentro de la clase Cursos */
-.Cursos img{
-width: 100%; /* El ancho es el 100% de su contenedor */
-max-width: 320px; /* Pero no puede ser más ancho que 320px */
-aspect-ratio: 16 / 11;
-object-fit: contain;
-border-radius: var(--radio-borde); /* Redondea las esquinas */
-border: 1px solid var(--color-primario); /* Borde de 1 píxel sólido de color magenta */
+.Cursos img,
+.curso-unsa {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radio-borde);
+    border: 1px solid var(--color-primario);
+}
+
+.Cursos img {
+    object-fit: cover;
+}
+
+/* El título llega al borde superior. Prolongamos la textura de la
+   esquina izquierda por encima de la foto, sin duplicar las letras. */
+.Cursos img:is([src$="curso-01.jpg"], [src$="curso-02.jpg"]) {
+    object-fit: contain;
+    object-position: bottom;
+    background-position: left top;
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 1200% auto;
+    background-image: linear-gradient(to bottom, transparent, var(--tono) 9%), var(--textura);
+}
+#lightbox-img[src$="curso-01.jpg"] {
+    clip-path: inset(0 0 1.6%);
+}
+.Cursos img[src$="curso-01.jpg"] {
+    /* Desplaza la franja inferior fuera del marco sin cambiar su tamaño. */
+    object-position: center 160%;
+    --tono: #080f08;
+    --textura: url("assets/certificados/curso-01.jpg");
+}
+.Cursos img[src$="curso-02.jpg"] {
+    --tono: #101714;
+    --textura: url("assets/certificados/curso-02.jpg");
 }
 
 /* Estilos para los encabezados de secciones (clase h) */
@@ -494,20 +522,23 @@ display: grid;
 }
 
 
-.experiencia-docente {
+.experiencia-item + .experiencia-item {
+    margin-top: var(--espacio-md);
+}
+.experiencia-item {
     padding: var(--espacio-md);
     background: var(--color-bg-alt);
     border: 1px solid var(--color-secundario);
     border-radius: var(--radio-borde);
 }
-.experiencia-docente h3 {
+.experiencia-item h3 {
     color: var(--color-primario);
 }
-.experiencia-docente p {
+.experiencia-item p {
     color: var(--color-texto-suave);
     margin-block: var(--espacio-sm);
 }
-.experiencia-docente .boton-github {
+.experiencia-item .boton-github {
     max-width: 100%;
     font-size: .9rem;
 }
@@ -574,7 +605,13 @@ margin-bottom: var(--espacio-sm);
     border-radius: 999px;
 }
 .curso-unsa {
-    margin-bottom: var(--espacio-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-sm);
+    padding: var(--espacio-md);
+    background: var(--color-bg-alt);
     text-align: center;
 }
 
@@ -914,5 +951,5 @@ html[lang="en"] .ampliar-captura::after { content: "⤢ Enlarge"; }
     #parrafo { font-size: 1.075rem; }
     .disponibilidad { font-size: .875rem; }
     .grid-proyectos { margin-top: 0; }
-    .experiencia-docente .boton-github { justify-content: center; text-align: center; }
+    .experiencia-item .boton-github { justify-content: center; text-align: center; }
 }
